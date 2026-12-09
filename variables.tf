@@ -7,6 +7,10 @@ Required:
 Optional:
     - crash_consistency_mode_enabled
     - excluded_disks
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
@@ -14,6 +18,12 @@ EOT
     virtual_machine_restore_point_collection_id = string
     crash_consistency_mode_enabled              = optional(bool)
     excluded_disks                              = optional(set(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
+  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
